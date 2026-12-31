@@ -2,7 +2,7 @@ name: site
 on:
   push:
     branches: [main]
-    paths: [dieter-my.zip]
+    paths: [dieter-my.zip, .github/workflows/site.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,5 +26,6 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      - run: sleep 20
       - id: d
         uses: actions/deploy-pages@v4
